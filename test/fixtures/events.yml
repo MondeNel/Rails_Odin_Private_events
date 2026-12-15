@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  location: MyString
+  date: 2026-12-15 12:20:37
+  description: MyText
+
+two:
+  title: MyString
+  location: MyString
+  date: 2026-12-15 12:20:37
+  description: MyText
