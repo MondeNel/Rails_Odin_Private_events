@@ -1,9 +1,17 @@
-<h1>All Events</h1>
+<h1>All Upcoming & Past Events</h1>
 
-<% @events.each do |event| %>
-  <div>
-    <h3><%= event.title %></h3>
-    <p>Location: <%= event.location %></p>
-    <p>Date: <%= event.date %></p>
-  </div>
+<% if user_signed_in? %>
+  <%= link_to "Create New Event", new_event_path %> |
+  <%= link_to "My Profile", user_path(current_user) %> |
+  <%= button_to "Sign Out", destroy_user_session_path, method: :delete %>
+<% else %>
+  <%= link_to "Sign In", new_user_session_path %>
 <% end %>
+
+<ul>
+  <% @events.each do |event| %>
+    <li>
+      <%= link_to event.title, event_path(event) %> - <%= event.date&.strftime("%B %d, %Y") %>
+    </li>
+  <% end %>
+</ul>

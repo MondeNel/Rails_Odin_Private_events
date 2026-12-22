@@ -1,0 +1,22 @@
+<h1><%= @event.title %></h1>
+<p><strong>Location:</strong> <%= @event.location %></p>
+<p><strong>Date:</strong> <%= @event.date&.strftime("%B %d, %Y at %I:%M %p") %></p>
+<p><strong>Hosted by:</strong> <%= link_to @event.creator.email, user_path(@event.creator) %></p>
+
+<% if user_signed_in? %>
+  <% attendance = current_user.event_attendances.find_by(attended_event: @event) %>
+  <% if attendance %>
+    <%= button_to "Leave Event", event_attendance_path(attendance), method: :delete %>
+  <% else %>
+    <%= button_to "Attend Event", event_attendances_path(event_id: @event.id), method: :post %>
+  <% end %>
+<% end %>
+
+<h3>Attendees (<%= @event.attendees.count %>)</h3>
+<ul>
+  <% @event.attendees.each do |attendee| %>
+    <li><%= link_to attendee.email, user_path(attendee) %></li>
+  <% end %>
+</ul>
+
+<%= link_to "Back to Events", events_path %>
